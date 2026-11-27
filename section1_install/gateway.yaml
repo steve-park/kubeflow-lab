@@ -1,0 +1,61 @@
+# [UPDATED] networking.istio.io/v1alpha3 -> v1 (Istio 1.22+)
+apiVersion: networking.istio.io/v1
+kind: Gateway
+metadata:
+  name: kubeflow-gateway
+  namespace: kubeflow
+spec:
+  selector:
+    istio: ingressgateway
+  servers:
+  - hosts:
+    - "*"
+    port:
+      name: http
+      number: 80
+      protocol: HTTP
+    # Upgrade HTTP to HTTPS
+    tls:
+      httpsRedirect: true
+  - hosts:
+    - "*"
+    port:
+      name: https
+      number: 443
+      protocol: HTTPS
+    tls:
+      mode: SIMPLE
+      credentialName: kubeflow-ingressgateway-certs
+
+
+# =====================================================================
+# [OLD] Kubeflow 1.5 / k8s 1.21 기준 원본 (참고용, 주석 처리)
+# =====================================================================
+# apiVersion: networking.istio.io/v1alpha3
+# kind: Gateway
+# metadata:
+#   name: kubeflow-gateway
+#   namespace: kubeflow
+# spec:
+#   selector:
+#     istio: ingressgateway
+#   servers:
+#   - hosts:
+#     - "*"
+#     port:
+#       name: http
+#       number: 80
+#       protocol: HTTP
+#     # Upgrade HTTP to HTTPS
+#     tls:
+#       httpsRedirect: true
+#   - hosts:
+#     - "*"
+#     port:
+#       name: https
+#       number: 443
+#       protocol: HTTPS
+#     tls:
+#       mode: SIMPLE
+#       credentialName: kubeflow-ingressgateway-certs
+#       
